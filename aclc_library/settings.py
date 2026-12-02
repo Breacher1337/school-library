@@ -187,6 +187,10 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 EMAIL_USE_SSL = False
 
+# Where the inquiry form is delivered (comma-separated); defaults to EMAIL_HOST_USER
+_inquiry_recipients = os.environ.get('INQUIRY_RECIPIENTS') or os.environ.get('EMAIL_HOST_USER') or ''
+INQUIRY_RECIPIENTS = [r.strip() for r in _inquiry_recipients.split(',') if r.strip()]
+
 # SELECT2 CONFIG
 
 SELECT2_JS = 'https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js'

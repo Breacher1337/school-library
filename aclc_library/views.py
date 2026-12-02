@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render
 from django.core.mail import send_mail
 from django.shortcuts import redirect
@@ -32,8 +33,8 @@ def inquiry(request):
             Phone Number: {phone_number}
             Message: {message}
             """,
-            from_email="aclcguadalupelibrary@gmail.com",
-            recipient_list=["elaijahangelo@gmail.com"],
+            from_email=settings.EMAIL_HOST_USER,
+            recipient_list=settings.INQUIRY_RECIPIENTS,
             fail_silently=False
         )
         messages.success(request, 'Your inquiry has been sent!')
