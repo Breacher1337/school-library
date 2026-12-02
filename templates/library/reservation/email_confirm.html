@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ACLCLibrary.live | {{ instance.book.title }}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/css/materialize.min.css">
+	<style>
+		body {
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	{% if instance %}
+	<div class="container">
+		<!-- Header section -->
+		<div class="row">
+			<div class="col s12">
+				<h3>Email Notification</h3>
+			</div>
+		</div>
+		<!-- Content section -->
+		<div class="row">
+			<div class="col s12">
+				<p>Dear {{ instance.user.get_full_name }},</p>
+                <p>You have successfully picked up the book <strong>{{ instance.book }}</strong> at the library.</p>
+                <p>Please return the book to the library before the due date.</p>
+
+			</div>
+		</div>
+		<!-- Footer section -->
+		<div class="row">
+			<div class="col s12">
+				<p>Thank you for using our service.</p>
+				<p>The aclclibrary.live team</p>
+			</div>
+		</div>
+	</div>
+	{% endif %}
+	<!-- Import Materialize JavaScript -->
+	<script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/js/materialize.min.js"></script>
+</body>
+</html>
+			

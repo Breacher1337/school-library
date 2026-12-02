@@ -1,0 +1,120 @@
+
+{% extends 'base.html' %}
+
+
+{% block title %}Confirm Book{% endblock title %}
+
+{% block content %}
+<header>
+    <nav class="pmain">
+        <div class="nav-wrapper indigo darken-3">
+            <a href="./index.html" class="brand-logo center"><img src="/static/img/login/aclc_logo.png" width="55px" alt="aclclogo"></a>
+            <a href="#" data-target="slide-out" class="sidenav-trigger" ><i class="medium material-icons">menu</i></a>
+          <div class="col s12 hide-on-med-and-down">
+            <a class="breadcrumb" href="index.html"style="margin-left: 10px;">Home</a>
+            <a class="breadcrumb" href="#">Manage Books</a>
+            <a class="breadcrumb" >Add Book</a>
+            <a class="breadcrumb">Result</a>
+          </div>
+            
+        </div>
+    </nav>
+     <!--Sidenav-->
+    <div id="sidenav"></div>
+</header>
+
+
+<main class="pmain">
+
+
+            <!--Form-->
+            <form action="{% url 'bookscraper:confirm' %}" method="post">
+                {% csrf_token %}
+    <!--MainContent-->
+    <div class="container" style="width: 90%;">
+        
+        <!--Submit Button-->
+        <div class="card-panel row right m12" style="padding: 10px; border-radius:5px;">
+
+            <!--Back-->
+            <div class="col">
+                <button class="indigo darken-2 btn btn-medium btn-floating waves-effect waves-light tooltipped" data-position="top" data-tooltip="Go Back" style="border-radius: 5px;">
+                    <a href="{% url 'bookscraper:add_book' %}"><i class="material-icons">arrow_back</i></a>
+                </button>
+            </div>
+
+            <!--Add-->
+            <div class="col">
+                <button class="indigo darken-2 btn btn-medium btn-floating waves-effect waves-light tooltipped" type="submit" name="action" data-position="top" data-tooltip="Save & Add Another" style="border-radius: 5px;">
+                    <a href="{% url 'bookscraper:add_book' %}"><i class="material-icons">add</i></a>
+                </button>
+            </div>
+            
+            <!--Save and Continue-->
+            <div class="col">
+                <button class="indigo darken-2 btn btn-medium btn-floating waves-effect waves-light tooltipped" type="submit" name="action" data-position="top" data-tooltip="Save & Continue Editing" style="border-radius: 5px;">
+                    <a href="{% url 'admin:library_book_changelist' %}"><i class="material-icons right">arrow_circle_right</i></a>
+                </button>
+            </div>
+        
+            <!--Save-->
+            <div class="col">
+                <button class="indigo darken-2 btn btn-medium btn-floating waves-effect waves-light tooltipped" type="submit" name="action" data-position="top" data-tooltip="It's just save retard" style="border-radius: 5px;">
+                    <i class="material-icons">save</i>
+                </button>
+            </div>
+        </div>
+
+        <!--Header-->
+        <div class="row">
+            <h2 class="indigo-text text-darken-4">Confirm Book</h2>
+            <p class="indigo-text text-darken-4">Are you sure you want to add this book?</p>
+            <br>
+            <h5 class="indigo-text text-darken-4" >Image:</h5>
+                <!--Left-->
+                <div class="col s12 m4">
+                    
+                    <!--Placeholder-->
+                    <div class="row">
+                        <div class="col s12">
+                            <img src='{{ form.thumbnail.value }}' alt='{{ book_form.title.value }}' width="100%">
+                        </div>
+                    </div>
+                </div>
+                <!--Right-->
+                <div class="col s12 m8">
+                    {% for field in form.visible_fields %}
+                    {% if forloop.counter|divisibleby:2 %}
+                    <div class="row">
+                    {% endif %}
+                        {% if field.label == "Description" %}
+                            <div class="input-field col s12" >
+                                {{ field.label_tag }}
+                                {{ field }}
+                            </div>
+                        </div>
+                        {% else %}
+                            <div class="input-field col s12 m6">
+                                {{ field.label_tag }}
+                                {{ field }}
+                            </div>
+                        {% endif %}
+
+                        {% if forloop.counter|divisibleby:2 or forloop.last%}
+                    </div>
+                        {% endif %}
+                        {% endfor %}
+            </form>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    $(document).ready(function(){
+        $('select').formSelect();
+      });
+
+</script>
+
+{% endblock content %}

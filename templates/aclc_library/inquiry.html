@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact{% endblock title %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock styles %}
+
+{% block content %}
+
+        <!--Background Wave-->
+        <div class="Main-Content-wave">
+            <!--Container-->
+            <div class="container" style="padding: 5rem 0;" >
+                <div class="col s5 offset-s3">
+
+                    <!--Card Panel-->
+                    <div class="card-panel z-depth-3" style="border-radius: 10px;">
+    
+                        
+                        <!--Form-->
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!--Header Text-->
+                            <div class="row">
+                                <div class="col s12">
+                                    <h4 class="left valign-wrapper highlight">Want to get in touch? Fill out the form below to send us a message and we will get back to you as soon as possible.</h4>
+                                </div>
+                            </div>
+    
+                            <!--Divider-Line-->
+                            <div class="divider"></div>
+    
+                            <!--Input Field-->
+                            <div class="row" style="margin-top: 20px;">
+    
+                                <!--FirstName-->
+                                <div class="col s12 l6">          
+                                    <div class="input-field">
+                                        <i class="fa-solid fa-user prefix"></i>
+                                        <input id="first_name" type="text" class="validate" name="first_name" autocomplete="off" required>
+                                        <label class="active" for="first_name">First Name</label>
+                                    </div>
+                                </div>
+                                
+                                <!--LastName-->
+                                <div class="col s12 l6">
+                                    <div class="input-field">
+                                        <i class="fa-solid fa-user prefix"></i>
+                                        <input id="last_name" type="text" class="validate" autocomplete="off" name="last_name" required>
+                                        <label class="active" for="last_name">Last Name</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!--Email Adress-->
+                            <div class="row">
+                                <div class="col s12 l6">          
+                                    <div class="input-field">
+                                        <i class="fa-solid fa-envelope prefix"></i>
+                                        <input id="email" type="email" class="validate" name="email" autocomplete="off" required>
+                                        <label class="active" for="email">Email Address</label>
+                                    </div>
+                                </div>
+                                
+                                <!--Phone Number-->
+                                <div class="col s12 l6">          
+                                    <div class="input-field">
+                                        <i class="fa-solid fa-phone prefix"></i>
+                                        <input id="phone_number" type="tel" class="validate" name="phone_number" autocomplete="off">
+                                        <label class="active" for="phone_number">Phone Number</label>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <!--Message-->
+                            <div class="row">
+                                <div class="col s12 l12">          
+                                    <div class="input-field col s12">
+                                        <i class="fa-solid fa-pen prefix"></i>
+                                        <textarea id="message" name="message" class="materialize-textarea" length="500"></textarea>
+                                        <label for="message">Message</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!--Submit-Button-->
+                            
+                            <div class="row right-align">
+                                <div class="col l12">
+                                    <button class="btn waves-effect waves-light btn-large" type="submit">Submit
+                                        <i class="fa-solid fa-paper-plane right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Logo-->
+        <div class="row indigo darken-4" style="margin: 0;">
+            <div class="col l6 hide-on-med-and-down">
+                <a href="{% url 'index' %}"><img src="{% static 'img/logo/logo1.png' %}" class="responsive-img brand-logo left center-align" alt=""></a>
+            </div>
+        </div>
+
+        <script src="https://kit.fontawesome.com/2c47afb381.js" crossorigin="anonymous"></script>
+
+{% endblock content %}

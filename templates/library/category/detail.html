@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+
+{% block title %}{{ title }}{% endblock %}
+
+
+{% block content %}
+
+{% if category %}
+
+    <h1>{{ category.name }}</h1>
+
+    {% if category.books.all %}
+
+        {% for book in category.books.all %}
+
+            <h2>{{ book.title }}</h2>
+
+            <p>{{ book.description }}</p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h1>weh</h1>
+
+    {% endif %}
+
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,16 @@
+<input type="file" onchange="displayImage(this)" class="form-control" id="{{ widget.attrs.id }}" name="{{ widget.name }}">
+<img id="{{ widget.attrs.id }}Preview" class="responsive-img" src="{{ widget.value.url }}" alt="placeholder img">
+<script type="text/javascript">
+    // Function to display selected image
+    function displayImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var imgElement = document.getElementById('{{ widget.attrs.id }}Preview');
+                imgElement.src = e.target.result;
+                imgElement.style.display = 'block';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+
+{% block title %}{{ title }}{% endblock %}
+
+
+{% block content %}
+{% if publisher %}
+<h1>{{ publisher.name }}</h1>
+{% for book in publisher.books.all %}
+<a href="{% url 'library:book_detail' book.id %}">{{ book.title }}</a>
+<img src="{{ book.thumbnail }}" alt="{{ book.title }}" width="100" height="100">
+{% endfor %}
+{% else %}
+<h1>Sorry, no publisher found</h1>
+{% endif %}
+{% endblock content %}

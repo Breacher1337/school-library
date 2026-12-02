@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Authors{% endblock title %}
+
+{% block content %}
+
+{% if all_authors %}
+{% for author in all_authors %}
+
+<div class="col s12 m7">
+  <h2 class="header"><a href="{% url 'library:author_detail' author.id %}">{{ author.name }}</a></h2>
+  <div class="card horizontal">
+    <div class="card-image">
+
+    </div>
+    <div class="card-stacked">
+      <div class="card-content">
+        <p>{{ author.name }}</p>
+      </div>
+      <div class="card-action">
+        {% if author.books.all %}
+        {% for book in author.books.all %}
+        <a href="{% url 'library:book_detail' book.id %}">{{ book.title }}</a>
+        {% endfor %}
+        {% else %}
+        <p>This author does not own any books.</p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endfor %}
+
+{% else %}
+<h1>No authors are available.</h1>
+{% endif %}
+
+{% endblock content %}

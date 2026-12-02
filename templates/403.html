@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% load static %}
+
+{% block header %}{% endblock header %}
+
+{% block title %}{{ block.super }} | 403 Forbidden{% endblock title %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock styles %}
+
+
+{% block content %}
+<div class="Main-Content-wave">
+	<div style="display: flex; justify-content: center; align-items: center;">
+		<div style="float: left;">
+			<p class="indigo-text text-darken-4" style="font-size:300px;"><b>500</b></p>
+		</div>
+		<div style="float: right; margin-top: 170px;">
+			<p class="blue-grey-text text-darken-1" style="font-size:50px; margin-bottom: 0;"><b>FORBIDDEN</b></p>
+			<p class="blue-grey-text text-darken-1" style="font-size: 20px; margin-bottom: 50px;">You don't have permission to access this resource.</p>
+		</div>
+	</div>
+		<div style="float: left; margin: 25% 50% 0 20px; position: absolute;">
+			<a href={% url 'index' %} class="waves-effect waves-light btn blue-grey darken-1 orange-text text-lighten-5" style="border-radius: 7px;">Return to home</a>
+		</div>
+</div>
+{% endblock content %}
+
+{% block footer %}{% endblock footer %}

@@ -1,0 +1,133 @@
+{% load static %} {% load i18n %} 
+
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0"/>
+		<title>{% block title %}ACLC Library{% endblock title %}</title>
+
+    {% block styles %}
+    <link rel="shortcut icon" type="image/png" href="{% static 'favicon.ico' %}"/>	
+    <!-- Compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/css/materialize.min.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% endblock %}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+		
+	</head>
+	<body class="orange lighten-5">
+    {% block header %}
+      {% include "header.html" %}
+    {% endblock header %}
+
+      
+			{% block content %}{% endblock content %}
+
+      {% block floating_actions %}
+        {% if user.is_superuser %}
+        {% include "floating_actions.html" %}
+        {% endif %}
+      {% endblock floating_actions %}
+
+      {% block footer %}
+        {% include 'footer.html' %}
+      {% endblock footer%}
+
+
+      {% block extrascript %}{% endblock extrascript %}
+
+
+<script src='https://www.google.com/recaptcha/api.js'></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+{% block materialize_scripts %}
+<script
+    src="https://code.jquery.com/jquery-3.6.3.min.js"
+    integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU="
+    crossorigin="anonymous"></script>
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/js/materialize.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+    <script src="{% static 'js/index.js' %}"></script>
+    <script>
+	$(document).ready(function(){
+	  $('.sidenav').sidenav({
+		// specify options here
+	  });
+	});
+  
+  
+	$(document).ready(function(){
+	  $('.navtool').tooltip({
+		'transitionMovement' : null,
+		'exitDelay': null,
+		'opacity' : 0.9,
+		'margin': 0,
+	  });
+	});
+  
+	$(document).ready(function(){
+	  $('.profiledropdown-trigger').dropdown({
+		'hover': false,
+		'coverTrigger': false,
+		'constrainWidth': false,
+		'hover': true
+	  });
+	});
+  
+	</script>
+<script>
+  M.AutoInit();
+</script>
+{% endblock materialize_scripts %}
+
+{% comment %} {% block extrastyle %}
+{{ block.super }}
+<style>
+:root {
+  --primary: #1a237e;
+  --secondary: #1a237e;
+  --link-fg: #ffffff;
+  --link-selected-fg: #8f5bb2;
+
+}
+</style>
+{% endblock extrastyle %} {% endcomment %}
+{% block messages %}
+{% if messages %}
+<script>
+{% for message in messages %}
+  M.toast({html: '{{ message }}', classes: 'rounded {{ message.tags }} {{ message.extra_tags }}{{ message.level }}'});
+{% endfor %}
+</script>
+{% endif %}
+
+{% if form.errors %}
+<script>
+    {% for field, errors in form.errors.items %}
+        {% for error in errors %}
+        M.toast({html: '{{ field }}: {{ error }}', classes: 'rounded white-text red'});
+        {% endfor %}
+    {% endfor %}
+</script>
+{% endif %}
+
+
+{% if errors %}
+<script>
+    {% for error in errors.values %}
+    M.toast({html: '{{ error }}', classes: 'rounded white-text red'});
+    {% endfor %}
+</script>
+{% endif %}
+{% endblock messages %}
+</body>
+</html>

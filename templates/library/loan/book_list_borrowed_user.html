@@ -1,0 +1,56 @@
+
+{% extends 'library_base.html' %}
+{% block content %}
+<div class="container">
+
+	<div class="row">
+		<div class="col-md-12">
+			<h2>Books loaned</h2>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-12">
+			{% if loaned_books %}
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Title</th>
+						<th>Author</th>
+						<th>ISBN</th>
+						<th>Return date</th>
+						<th>Return</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for loaned_book in loaned_books %}
+					<tr>
+						<td><img src="{{ loaned_book.book.thumbnail.url }}" alt="{{ loaned_book.book.title }}" class="img-thumbnail" width="50" height="50"></td>
+						<td><a href="{% url 'library:book_detail' loaned_book.book.id %}">{{ loaned_book.book.title }}</a></td>
+						<td>{% for author in loaned_book.book.authors.all %}{{ author }} {% if not forloop.last %}, {% endif %}{% endfor %}</td>
+						<td>{{ loaned_book.book.isbn }}</td>
+						{% if loaned_book.date_returned %}
+						<td>{{ loaned_book.date_returned }}</td>
+						<td>Returned</td>
+						{% else %}
+						<td>Not returned</td>
+						<td><a href="{% url 'library:return_book' loaned_book.id %}">Return</a></td>
+						{% endif %}
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p>You have not loaned any books.</p>
+			{% endif %}
+		</div>
+	</div>
+</div>
+	
+
+
+{% if reserved_books %}
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Categories</h2>
+{% if all_categories %}
+
+<ul>
+    {% for category in all_categories %}
+        <li><a href={% url 'library:category_detail' category.id %}>{{ category.name }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+    <p>No categories are available.</p>
+{% endif %}
+
+
+    
+
+{% endblock %}

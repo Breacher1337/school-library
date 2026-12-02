@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+
+
+
+{% block content %}
+{% if user.is_authenticated %}
+<div class="row">
+
+    <div class="col l3 s3 hide-on-med-and-down" style="margin-top:1rem">
+        <div class="col s7 push-s2">
+            <span class="grey-text">Settings</span>
+        </div>
+        <div class="col s9 push-s3">
+        <ul>
+            <li>{% if request.path == "/accounts/profile/" %}<b>{% endif %}<a class="grey-text" href="{% url 'accounts:edit_profile' %}">Profile</a>{% if request.path == "/accounts/profile/" %}</b>{% endif %}</li>
+            <li>{% if request.path == "/accounts/" %}<b>{% endif %}<a class="grey-text" href="{% url 'accounts:edit_user' %}">Account</a>{% if request.path == "/accounts/" %}</b>{% endif %}</li>
+            <li>{% if request.path == "/accounts/password_change/" %}<b>{% endif %}<a class="grey-text" href="{% url 'accounts:password_change' %}">Password</a>{% if request.path == "/accounts/password_change/" %}</b>{% endif %}</li>
+            <li><a class="grey-text" href="#!"></a></li>
+        <ul>
+        </div>
+    </div>
+    <div class="col l9 s12" style="margin-top:3rem">
+        <form method="post" enctype="multipart/form-data">{% csrf_token %}
+            {% for field in form %}
+                <div class="fieldWrapper">
+                    <ul class="collection z-depth-2">
+
+                    
+                    <li class="collection-item">
+                        <span class="red-text">{{ field.errors }}</span>
+                        {{ field.label_tag }} {{ field }}
+                    {% if field.help_text %}
+                    <p class="help grey-text">{{ field.help_text|safe }}</p>
+                    {% endif %}</li>
+                    </ul>
+                </div>
+            {% endfor %}
+            <button class="btn waves-effect waves-light" type="submit" name="action">Update
+            </button>
+        </form>
+    </div>
+</div>
+{% endif %}
+<script>
+    $(document).ready(function(){
+        $('select').formSelect();
+      });
+</script>
+
+{% endblock content %}

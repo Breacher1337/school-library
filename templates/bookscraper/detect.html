@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Detect{% endblock title %}
+
+{% block content %}
+
+<header>
+    <nav class="pmain hide-on-med-and-down">
+        <div class="nav-wrapper indigo darken-3">
+            
+            <a href="#" data-target="slide-out" class="sidenav-trigger" ><i class="medium material-icons">menu</i></a>
+            <div class="col s12 hide-on-med-and-down">
+                <a class="breadcrumb" href="{% url 'index' %}"style="margin-left: 10px;">Home</a>
+                <a class="breadcrumb" href="{% url 'admin:library_book_changelist' %}">Manage Books</a>
+                <a class="breadcrumb" >Add Book</a>
+            </div>
+        </div>
+    </nav>
+     <!--Sidenav-->
+    <div id="sidenav"></div>
+</header>
+
+
+<main class="pmain">
+    <!--MainContent-->
+    <div class="container" style="width: 90%;">
+
+        <!--Headertext--> 
+        <div class="row">
+            <h1 class="indigo-text title">Detect</h1>
+            <p>Input a book name or ISBN.</p>
+        </div>  
+
+        <form action="{% url 'bookscraper:add_book' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+        <!--Text Input--> 
+        <div class="row">
+            <div class="input-field col s12 l6 no-padding">
+                <label for="text">Title / ISBN</label>
+                <input id="text" class="form-control" type="text" name="text" class="validate" required>
+            </div>
+        </div>
+
+        <!-- Detect Button -->
+        <div class="row">
+            <button class="btn waves-effect waves-light btn-large indigo" type="submit">Detect</button>
+        </div>
+        </form>
+        <!--Divider-->
+        <div class="divider" style="margin: 24px;"></div>
+
+        <!--Sub Headertext--> 
+        <div class="row">
+            <p>or upload an image.</p>
+        </div>  
+
+
+        <form action="{% url 'bookscraper:add_book' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+        <!-- Choose file -->
+        <div class="row hide-on-small-only">
+            <div class="file-field col s6">
+                <div class="card-panel">
+                    <input type="file" onchange="displayImage(this)" class="form-control" id="image" name="image"><img id="imagePreview" class="responsive-img" src="https://techli.com/wp-content/uploads/2012/02/piqturdrophere.jpg" alt="Placeholder Image"> </input>
+                </div>
+            </div>
+        </div>
+
+        <div class="row hide-on-med-and-up">
+            <div class="file-field input-field col s12 l6 no no-padding">
+                <div class="btn indigo">
+                  <span>image</span>
+                  <input type="file" class="form-control" id="image" name="image" >
+                </div>
+                <div class="file-path-wrapper">
+                  <input class="file-path validate" type="text" placeholder="Upload a file.">
+                </div>
+            </div>
+        </div>
+        
+        <!--Detect Button-->
+        <div class="row">
+            <button class="btn waves-effect waves-light btn-large indigo" type="submit" name="action">Detect</button>
+        </div>
+    </form>                
+    </div>
+</main> 
+
+<script>
+    let btn = document.querySelector('button#gen').addEventListener('click', () => {
+        
+        var image = document.querySelector("img#Scanner");
+        image.src = "{% url 'bookscraper:video_feed' %}";
+        image.alt = "Scanner";
+
+    })
+    
+</script>
+
+<script type="text/javascript">
+    // Function to display selected image
+    function displayImage(input) {
+      if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          var imgElement = document.getElementById('imagePreview');
+          imgElement.src = e.target.result;
+          imgElement.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+{% endblock content %}
+
+

@@ -1,0 +1,103 @@
+{% extends 'library_base.html' %}
+
+{% block title %}{{ block.super }}{% endblock title %}
+{% block content %}
+
+<style>
+  .hidden{
+    display: none;
+  }
+
+  .result:hover .hidden{
+    display: inline-block;
+    color: red;
+  }
+
+</style>
+      <!--Header-->
+      <div id="top-nav-placeholder"></div>
+
+
+      <div class="Main-Content-wave" style="justify-content:unset;">
+
+        <div class="container" style="width: 90%; margin-top: 2rem;">
+          <div class="card-panel s12">
+
+            {% include 'library/search_filter.html' %}
+{% comment %} 
+            <!--New-Release-->
+            <div class="row" style="margin-bottom: 0px;">
+              <div class="col s12">
+                <h4>New releases<a href="" class="right"><h6>See all</h6></a></h4>
+              </div>
+            </div>
+
+            <div class="divider" style="margin-bottom: 24px;"></div>
+            <div class="row">
+              <div class="col s6 m3 l2">
+                
+                <a href="" class="result">
+                  <img src="https://upload.wikimedia.org/wikipedia/en/2/24/Chainsawman.jpg" class="responsive-img" alt="">
+                  <button class=" btn-floating right btn-small waves-effect waves-light valign-wrapper hidden btn tooltipped" data-position="right" data-tooltip="Add to list" style=" transform: translate(-50%, -150%)"><i class="fa-solid fa-plus" ></i></button>
+                  <h6 class="title">Chainsawman</h6>
+                </a>
+              </div>
+            </div>
+  
+  
+            <!--Popular-->
+            <div class="row" style="margin-bottom: 0px;">
+              <div class="col s12">
+                <h4>Popular<a href="" class="right"><h6>See all</h6></a></h4>
+              </div>
+            </div>
+
+            <div class="divider" style="margin-bottom: 24px;"></div>
+            <div class="row">
+              <div class="col s6 m3 l2">
+                
+                <a href="" class="result">
+                  <img src="https://upload.wikimedia.org/wikipedia/en/2/24/Chainsawman.jpg" class="responsive-img" alt="">
+                  <button class=" btn-floating right btn-small waves-effect waves-light valign-wrapper hidden btn tooltipped" data-position="right" data-tooltip="Add to list" style=" transform: translate(-50%, -150%)"><i class="fa-solid fa-plus" ></i></button>
+                  <h6 class="title">Chainsawman</h6>
+                </a>
+              </div>
+            </div> {% endcomment %}
+
+            <!---BrowseBooks-->
+            <div class="row" style="margin-bottom: 0px;">
+              <div class="col s12">
+                <h4>Browse</h4>
+              </div>
+            </div>
+
+            <div class="divider" style="margin-bottom: 24px;"></div>
+            
+            <div class="row">
+              {% for book in all_books %}
+                <div class="col s12 m6 l4 xl2">
+                  <div class="card">
+                    <div class="card-image">
+                      <a href="{% url 'library:book_detail' book.id %}" class="result">
+                        {% if book.thumbnail %}<img src="{{ book.thumbnail.url }}" class="responsive-img" alt="{{book.title}}">{% endif %}
+                        <button class="btn-floating halfway-fab waves-effect waves-light valign-wrapper hidden btn tooltipped" data-position="right" data-tooltip="Add to list"><i class="material-icons fa-solid fa-plus">add</i></button>  
+                    </div>
+                    <div class="card-content">
+                      <span class="card-title">{{ book.title }}</span>
+                    </div>
+                    </a>
+                  </div>
+                </div>
+                {% if forloop.counter0|add:1|divisibleby:6 or forloop.last %}
+                  </div>
+                  {% if not forloop.last %}
+                    <div class="row">
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+{% endblock content %}

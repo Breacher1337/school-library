@@ -1,0 +1,197 @@
+
+
+{% extends 'library_base.html' %}
+
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+  @media (max-width: 600px){
+      .bookcontainer{
+          margin-bottom: 150px;
+      }
+
+      .bookimg{
+          width: 150px !important;
+          height: 200px !important;
+      }
+
+      .pushup{
+          margin-top: 1rem;
+      }
+  }
+
+  @media screen and (min-width: 600px) {
+      .pushup{
+          transform: translateY(-30%);
+      }
+
+      .pushdown{
+          transform: translateY(120%);
+      }
+  }
+</style>
+
+<!-- Modal Structure -->
+<div id="agreement" class="modal">
+  <div class="modal-content">
+      <h4>User Agreement</h4>
+      <textarea style="min-height: 20rem; min-width: 100%;">
+User Agreement for Book Reservation in Online Library Management System
+
+1. Book Reservation
+
+1.1. The User may reserve a book through the Library's online management system.
+
+1.2. The reservation will be confirmed upon availability of the requested book.
+
+1.3. The Library reserves the right to limit the number of books that can be reserved by a User
+at any given time.
+
+2. Book Collection
+
+2.1. The User is responsible for collecting the reserved book from the Library within two (2) 
+days of receiving the notification of availability.
+
+2.2. Failure to collect the reserved book within the specified time frame may result in the 
+cancellation of the reservation.
+          
+3. Book Return
+
+3.1. The User agrees to return the reserved book to the Library within the specified due date, 
+as indicated at the time of reservation.
+
+3.2. In the event the User fails to return the book within the due date, the User will be subject 
+to fines and penalties as determined by the Library.
+          
+4. Loss or Damage to Reserved Book
+
+4.1. The User assumes full responsibility for the reserved book and agrees to return it in the same 
+condition as when borrowed.
+
+4.2. In the event of loss, theft, or damage to the reserved book while in the User's possession, the 
+User will be responsible for reimbursing the Library for the cost of the book or the cost of repairs,
+as determined by the Library.
+          
+5. User Responsibilities
+
+5.1. The User agrees to provide accurate and up-to-date information when making a reservation, 
+including contact information and any other required details.
+
+5.2. The User is responsible for ensuring that all reserved books are returned on time and in good 
+condition.
+          
+6. Termination or Suspension
+
+6.1. The Library reserves the right to terminate or suspend the User's access to the online management
+system and the reservation services in case of violation of this Agreement or any other Library policies.
+          
+7. Limitation of Liability
+
+7.1. The Library shall not be held liable for any loss, damage, or inconvenience caused to the User as a 
+result of reserving or borrowing books through the online management system.
+
+7.2. The Library shall not be responsible for any delay or failure in the availability of reserved books 
+due to circumstances beyond its reasonable control.
+          
+8. Amendments
+
+8.1. The Library reserves the right to amend or modify this Agreement at any time. Notice of any 
+changes will be provided to the User through the online management system or other appropriate 
+means.
+
+By reserving a book through the Library's online management system, the User acknowledges that they have read, understood, and agreed to the terms and conditions outlined in this Agreement.
+      </textarea>
+  </div>
+  <form action="{% url 'library:book_detail' book.id %}" method="POST">
+    {% csrf_token %}
+
+  <div class="modal-footer">  
+      <a href="#!" class="modal-close waves-effect btn-flat">Disagree</a>
+      <button type="submit" class="modal-close waves-effect btn-flat">Agree</button>
+  </div>
+</div>
+
+
+<!--BORROW FORM-->
+<div id="borrow" class="modal" style="width: 60%; height: auto; max-height: 80%;">
+  <div class="modal-content">
+
+      <div class="row white" style="padding: 1rem;">
+          <h4>Request borrow: {{ book.title }}</h4>
+
+          {{ reservation_form.as_p }}
+
+      </form>
+      </div>
+      <div class="divider"></div>
+  
+      <div class="model-footer white" style="padding: 1rem;">
+
+          <div class="row">
+              <div class="right-align col s12 m6" style="margin-top: 1.5rem;">
+                  <a class="btn-large waves-effect waves-light modal-trigger" href="#agreement">Submit
+                      <i class="material-icons right">send</i>
+                  </a>
+              </div>
+          </div>
+          <div class="row">
+          </div>
+      </div>
+  </div>
+</div>
+<!--Header-->
+<div id="top-nav"></div>
+<div class="hide-on-med-and-up" id="sidenav"></div>
+<div class="main">
+  <!--PARALLAX-->
+  <div class="parallax-container hide-on-small-and-down" style="height: 200px;">
+      <div class="parallax" >
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=928&q=80" alt="">
+      </div>
+  </div>
+  <div class="container pushup">
+      <div class="row">
+          <!--Left Side-->
+          <div class="col s6 m4 l3">
+              <!--Book image-->
+              <div class="row">
+                {% if book.thumbnail %}<img src="{{ book.thumbnail.url }}" width="100%" height="300px" alt={{ book.title }}>{% endif %}
+              </div>
+              <!--Buttons-->
+              <div class="row z-depth-2" style="border-radius: 5px;">
+
+                  {% if request.user.is_authenticated and book.is_available %}
+                  <div class="col s12 no-padding">
+                      <a class="btn waves-effect waves-light z-depth-0 blue modal-trigger" href="#borrow" style="width: 100%; border-radius: 5px 0 0 5px;" >Reserve</a>
+                  </div>
+                  {% elif request.user.is_authenticated %}
+                  <div class="col s12 no-padding">
+                      <a class="btn waves-effect waves-light z-depth-0 blue" style="width: 100%; border-radius: 5px 0 0 5px;" disabled>Unavailable</a>
+                  </div>
+                  {% else %}{% endif %}
+
+              </div>
+          </div>
+          <!--Right-->
+          <div class="col s12 m8 l9 pushdown" >
+              <h4 class="indigo-text" style="text-shadow: 2px 2px 2px white;"><b>{{ book.title }}</b></h4>
+              <h5><b>by {% for author in book.authors.all %}<a href="{% url 'library:author_detail' author.id %}">{{ author.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</b></h5>
+              <div class="divider"></div>
+          </div>
+      </div>
+      <div class="row">
+          <h6>{{book.description}}</h6>
+      </div>
+
+  </div>
+  </div>
+</div>
+
+
+
+
+</div>
+{% endblock content %}
+

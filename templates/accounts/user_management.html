@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+{% for user in users %}
+    <div class="user">
+            {{ user }}
+        <div class="user-email">
+            {{ user.email }}
+        </div>
+    </div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+{% block extrastyle %}
+
+
+<link href="{% static 'django_select2/css/select2.min.css' %}" rel="stylesheet" type="text/css">
+<script src="{% static 'django_select2/js/select2.min.js' %}"></script>
+{{block.super}}
+{% endblock extrastyle %}

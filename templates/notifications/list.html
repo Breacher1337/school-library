@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}Notifications{% endblock %}
+
+{% block side_nav %}
+<ul id="slide-out" class="sidenav">
+<!-- <li><div class="user-view"></li>  -->
+  <li><a href="{% url 'accounts:login' %}">Login</a></li>
+  <li><a href="{% url 'inquiry' %}">About Us</a></li>
+  <li><a href="{% url 'inquiry' %}">Contact</a></li>
+      
+</ul>
+{% endblock side_nav %}
+{% block content %}
+<span class="hide">{{ request.user.notifications.mark_all_as_read }}</span>
+
+<div class="row">
+
+  <div class="col l3 s3 hide-on-med-and-down" style="margin-top:1rem">
+      <div class="col s7 push-s2">
+          <span class="grey-text">Notifications</span>
+      </div>
+      <div class="col s9 push-s3">
+      <ul>
+        <li>{% if request.path == "/notifications/" %}<b>{% endif %}<a class="grey-text" href="{% url 'notifications:all' %}">All</a>{% if request.path == "/notifications/" %}</b>{% endif %}</li>
+      </ul>
+      <ul>
+      </div>
+  </div>
+  <div class="col s12 l9 s9" style="margin-top:3rem">
+          <div class="card orange lighten-5 z-depth-0 container">
+            <div class="card-header">
+              <h3>Notifications</h3>
+            </div>
+            <div class="card-body">
+              {% for notification in user.notifications.all %}
+                <div class="row">
+                  <div class="col s3 m3 l2">
+                    <img src="{{ notification.actor.profile.avatar.url }}" alt="profile image" width="50" height="50" class="rounded-circle">
+                  </div>
+                  <div class="col s9 m9 l10">
+                    <p class="right-align grey-text">{{ notification.timestamp|timesince }}</p>
+                    <p>{% if request.user == user %}You {% else %}<a href="{% url 'accounts:user_profile' notification.actor.username %}">{{ notification.actor }}</a>{% endif %} {{ notification.verb }} <a href="{% url 'library:book_detail' notification.target.id|default:'' %}">{{ notification.target|default:'' }}</a>.</p>
+                    
+                  </div>
+                  <div class="col-md-2 pull-s2">
+                    
+
+                  </div>
+                </div>
+              {% empty %}
+                <p>No notifications to display.</p>
+              {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+  
+  {% if is_paginated %}
+    <div class="pagination">
+      <span class="step-links">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class="current-page">
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}">next</a>
+        {% endif %}
+      </span>
+    </div>
+  {% endif %}
+{% endblock %}

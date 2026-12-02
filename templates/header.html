@@ -1,0 +1,90 @@
+{% block header %} {% load static %}
+
+<header>
+  {% block navbar %}
+  <style>
+	.profile-dropdown{
+	  font-size: 12px !important;
+	  color: grey !important;
+	  margin: 0 10px !important;
+	}
+  
+	.profile-dropdown:hover{
+	  background-color: rgba(0, 0, 0, 0) !important;
+	  color: black !important;
+	}
+  
+	.profile-dropdown i{
+	  margin-right: 8px !important;
+	}
+  </style>
+  <!-- Navbar -->
+
+  <div class="navbar-fixed">    
+	<nav>
+		<div class="nav-wrapper indigo darken-4">   
+			<a href="{% url 'index' %}" class="brand-logo hide-on-small-and-down left" style="margin-left: 4.5rem;" ><img src="{% static 'img/logo/logo2.png' %}" height="62px" alt=""></a>
+			<a href="" data-target="slide-out" class="sidenav-trigger hide-on-med-and-up"><i class="material-icons">menu</i></a> 
+			<a href="{% url 'index' %}" class="brand-logo hide-on-med-and-up" ><img src="{% static 'img/logo/logo2.png' %}" class="brand-logo center" height="55px" alt=""></a>
+			
+			<ul class="hide-on-small-only" style="margin-left: 15rem;">
+			  <li><a href="{% url 'index' %}">Home<i class="material-icons left">home</i></a></li>
+			  <li><a href="{% url 'library:books' %}">Library<i class="material-icons left">menu_book</i></a></li>
+			</ul>
+		  
+		  <!--Right Icons-->
+		  <ul class="hide-on-small-and-down right center" style="margin-right: 4.5rem;">	
+			<li><a class="modal-trigger navtool" data-position="bottom" data-tooltip="Search" href="{% url 'library:books' %}"><i class="material-icons">search</i></a></li>
+			{% if request.user.is_staff or request.user.is_superuser %}
+			<li><a href="{% url 'admin:index' %}" class="navtool" data-position="bottom" data-tooltip="Dashboard"><i class="material-icons">view_module</i></a></li>
+			{% endif %}
+			{% if request.user.is_superuser or perms.library.add_book %}
+			<li><a href="{% url 'bookscraper:add_book' %}" class="navtool" data-position="bottom" data-tooltip="Bookscraper"><i class="material-icons">add</i></a></li>
+			{% endif %}
+			{% if request.user.is_authenticated %}
+			<li><div class="profiledropdown-trigger no-autoinit" data-target='dropdown1'><img class="circle z-depth-2" width="36px" style="transform: translateY(+35%)" src="{{ user.profile.avatar.url }}" alt="{{ user.username }}"><i class="material-icons right" style="margin-left: 0;">arrow_drop_down</i></div></li>
+			{% else %}
+			<li><a href="{% url 'accounts:login' %}" class="navtool" data-position="bottom" data-tooltip="Login"><i class="material-icons">login</i></a></li>
+			{% endif %}
+			
+		  </ul>
+  
+  
+		  <!-- Dropdown Profile -->
+		  {% if user.is_authenticated %}
+		  <ul id='dropdown1' class='dropdown-content'>
+			
+			<li><a class="profile-dropdown" href="{% url 'accounts:user_profile' user.username %}">Profile<i class="material-icons left">person</i></a></li>
+			<li><a class="profile-dropdown" href="{% url 'accounts:edit_profile' %}">Settings<i class="material-icons left">settings</i></a></li>
+			<li class="divider" tabindex="-1"></li>
+			<li><a href="{% url 'accounts:logout' %}" class="profile-dropdown">Logout<i class="material-icons right">logout</i></a></li>
+		  
+		  </ul>
+		  {% endif %}
+		</div>
+	  </nav>
+  </div>
+
+  {% endblock navbar %}
+
+  {% block side_nav %}
+  <ul id="slide-out" class="sidenav">
+	<!-- <li><div class="user-view"></li>  -->
+		{% if user.is_superuser %}
+		<li><a href="{% url 'admin:index' %}">Admin</a></li>
+		{% endif %}
+		{% if user.is_authenticated %}
+		<li><a href="{% url 'library:books' %}" >Search</a></li>
+		<li><a href="{% url 'accounts:user_profile' user.username %}" >My Profile</a></li>
+		<li><a href="{% url 'library:my_loaned' %}" >My Books</a></li>
+		
+
+		{% else %}
+		<li><a href="{% url 'accounts:login' %}" >Login</a></li>			
+		{% endif %}
+			  
+  </ul>
+  {% endblock side_nav %}
+  
+</header>
+{% endblock header %}

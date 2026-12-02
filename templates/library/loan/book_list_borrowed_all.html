@@ -1,0 +1,19 @@
+{% extends 'library_base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+{% if loaned_books %}
+
+{% for book in loaned_books %}
+
+{{book}}
+
+{% endfor %}
+
+{% else %}
+
+{% endif %}
+
+{% endblock content %}

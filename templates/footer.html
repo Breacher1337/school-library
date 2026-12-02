@@ -1,0 +1,45 @@
+{% block footer %} {% load static %}
+<footer class="page-footer indigo darken-4" style="margin-top: auto;">
+    <div class="container">
+      <div class="row">
+        <div class="col l6 s12">
+          <a href={% url 'index' %}><img src="{% static 'img/logo/logo2.png' %}" alt="logo" class="responsive-img" width="100px" height="100px"></a>
+        </div>
+        <div class="col l3 s12">
+          <h5 class="white-text">Settings</h5>
+          <ul>
+            <li><a class="white-text" href="{% url 'inquiry' %}">Inquiry</a></li>
+            {% if request.user.is_authenticated %}
+            <li><a href="{% url 'accounts:logout' %}" class="white-text">Logout</a></li>
+            {% else %}
+            <li><a href="{% url 'accounts:login' %}" class="white-text">Login</a></li>
+            {% endif %}
+
+          </ul>
+        </div>
+        <div class="col l3 s12">
+          <h5 class="white-text">Connect</h5>
+          <ul>
+            <li><a class="white-text" target="_blank" href="http://www.aclcguadalupe.com/csp/aclc/web/home.csp">Enroll</a></li>
+            <li><a class="white-text" target="_blank" href="https://www.facebook.com/aclcguadalupe.edu.ph">Facebook</a></li>
+            <li><a class="white-text" target="_blank" href="http://shs.amaes.com/2212/login/index.php">OED</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">
+        <div class="row">
+        <div class="col l6 s6">
+          
+      </div>
+      <div class="col l6 s6">
+        Copyright © 2023 aclclibrary.live All Rights Reserved.
+  </div>
+      
+</div>
+</div>
+
+    </div>
+  </footer>
+{% endblock footer %}

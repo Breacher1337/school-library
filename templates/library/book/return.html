@@ -1,0 +1,21 @@
+
+{% extends 'library_base.html' %}
+
+{% block content %}
+
+{% if borrowed_book %}
+{{ borrowed_book.book.title }} is due on {{ borrowed_book.date_due }}.
+
+{% if borrowed_book.overdue %}
+	<p class="overdue">This book is overdue!</p>
+{% endif %}
+
+<form action="{% url 'library:return_book' borrowed_book.id %}" method="post">
+{% csrf_token %}
+<input type="submit" value="Return Book" />
+</form>
+
+{% else %}
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ACLCLibrary.live | {{ instance.book.title }}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/css/materialize.min.css">
+	<style>
+		body {
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	{% if instance %}
+	<div class="container">
+		<!-- Header section -->
+		<div class="row">
+			<div class="col s12">
+				<h3>Email Notification</h3>
+			</div>
+		</div>
+		<!-- Content section -->
+		<div class="row">
+			<div class="col s12">
+				<p>Dear {{ instance.user.get_full_name }},</p>
+
+                <p>Your book <strong>{{ instance.book }}</strong> 's reservation has been cancelled.</p>
+                <p>It may have been cancelled because:</p>
+                <ul>
+                    <li>The book has been reserved by another user.</li>
+                    <li>The book has been lost.</li>
+                    <li>The book's reservation date has expired.</li>
+                </ul>
+
+                <p>You may reserve another book by visiting <a href="https://aclclibrary.live">aclclibrary.live</a>.</p>
+
+			</div>
+		</div>
+		<!-- Footer section -->
+		<div class="row">
+			<div class="col s12">
+				<p>Thank you for using our service.</p>
+				<p>The aclclibrary.live team</p>
+			</div>
+		</div>
+	</div>
+	{% endif %}
+	<!-- Import Materialize JavaScript -->
+	<script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.2.2/dist/js/materialize.min.js"></script>
+</body>
+</html>
+			

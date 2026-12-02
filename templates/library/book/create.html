@@ -1,0 +1,54 @@
+{% extends 'library_base.html' %}
+
+{% block filter %}
+    {{block.super}}
+{% endblock filter %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <div class="input-field">
+        {{ form.title }}
+        <label for="{{ form.title.id_for_label }}">Title</label>
+    </div>
+    <div class="input-field">
+        {{ form.description }}
+        <label for="{{ form.description.id_for_label }}">Description</label>
+    </div>
+    <div class="input-field">
+        {{ form.authors }}
+        <label for="{{ form.author.id_for_label }}">Author</label>
+    </div>
+    <div class="input-field">
+        <button class="btn waves-effect waves-light" type="submit">Submit</button>
+    </div>
+
+    <input type="submit" value="Save">
+</form>
+
+<script>
+    $(document).ready(function() {
+        $('input.typeahead').typeahead({
+            name: 'authors',
+            remote: '/api/authors/?q=%QUERY',
+            limit: 10
+        });
+    });
+    </script>
+
+    <style>
+        input.typeahead {
+            display: block;
+            width: 100%;
+            padding: 0.375rem 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #495057;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        </style>
+{% endblock content %}

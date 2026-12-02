@@ -1,0 +1,161 @@
+
+{% block search_block %} {% load static %} {{ form.media.css }}
+
+            <!--Filter-Search-->
+            <div class="row">
+              <form action="{% url 'library:search_results' %}" method="GET">
+                
+                <!--Search-->
+                <div class="col s10 m4 card-panel" style="height: 3.5rem; border-radius: 12px;">
+                  <div class="input-field left" style="width: 100%;">
+                    <i class="tiny material-icons fa-solid fa-magnifying-glass prefix" style="font-size: 1rem; line-height: 0.8;"></i>
+                    <input id="search" type="search" class="validate no-padding" style="border-bottom: 0; height: auto; margin-left: 1.5rem;" name="q" placeholder="Search" value="{{ request.GET.q }}">
+                  </div>
+                </div>
+                
+                <ul class="hide-on-small-only">
+
+                <!--Category-->
+                <li class="col m3">
+                  <div class="input-field">
+                    
+                    <select class="select2" name="category">
+                      
+                      <option value="" selected></option>
+                      {% for category in categories %}
+                      
+                      <option value="{{ category.id }}">{{ category.name }}</option>
+                      {% endfor %}
+                  </select>
+                  <label for="category">Category</label>
+                  </div>
+                </li>
+
+                  <!--Status-->
+                  <li class="col m3">
+                    <div class="input-field">
+                      <select id="status" name="status" multiple>
+
+                        <option value="True" {% if request.GET.status == "available" %}selected{% endif %}>Available</option>
+                        <option value="False" {% if request.GET.status == "not_available" %}selected{% endif %}>Not Available</option>
+                      </select>
+                      <label for="status">Status</label>
+                    </div>
+                  </li>
+
+                  <!--Publish Date-->
+                  <li class="col m2">
+                    <div class="input-field">
+                      <select id="published_date" name="published_date">
+                        <option value="" selected></option>
+                        <option value="2020" {% if request.GET.published_date == "2020" %}selected{% endif %}>2020+</option>
+                        <option value="2010-2020" {% if request.GET.published_date == "2010-2020" %}selected{% endif %}>2010-2020</option>
+                        <option value="2000-2010" {% if request.GET.published_date == "2000-2010" %}selected{% endif %}>2000-2010</option>
+                        <option value="1990-2000" {% if request.GET.published_date == "1990-2000" %}selected{% endif %}>1990-2000</option>
+                        <option value="1990" {% if request.GET.published_date == "1990" %}selected{% endif %}>1990 below</option>
+                      </select>
+                      <label for="published_date">Publish Date</label>
+                    </div>
+                  </li>
+                  
+                  <li class="col m1">
+                    <button type="submit" class="btn"><i class="material-icons">search</i></button>
+                  </li>
+                  
+                </ul>
+              </form>
+            </div>
+
+<!-- Include Select2 CSS -->
+<link rel="stylesheet" href="{% static 'select2/css/select2.min.css' %}">
+
+<!-- Include Select2 JS -->
+<script src="{% static 'select2/js/select2.min.js' %}"></script>
+
+<!-- Initialize the search bar script -->
+<script>
+  $(document).ready(function() {
+      $('.select2').select2();
+  });
+  </script>
+
+<script>
+  $(document).ready(function() {
+    $('.chips').chips({
+      autocompleteOptions: {
+        data: {
+          "Action": null,
+          "Adventure": null,
+          "Comedy": null,
+          "Drama": null,
+          "Fantasy": null,
+          "Horror": null,
+          "Mystery": null,
+          "Romance": null,
+          "Science Fiction": null,
+          "Thriller": null
+        },
+        limit: Infinity,
+        minLength: 1
+      },
+      onChipAdd: function() {
+        var tags = $('.chips').material_chip('data');
+        var categoryValues = tags.map(function(tag) { return tag.tag; });
+        $('input[name="category"]').val(categoryValues.join(','));
+      },
+      onChipDelete: function() {
+        var tags = $('.chips').material_chip('data');
+        var categoryValues = tags.map(function(tag) { return tag.tag; });
+        $('input[name="category"]').val(categoryValues.join(','));
+      }
+    });
+  });
+  
+    
+  $(document).ready(function(){
+  $('select').formSelect({
+  });
+  });
+
+  $(document).ready(function(){
+  $('.tooltipped').tooltip({
+ 
+  });
+  });
+  
+</script>  
+
+{% comment %} <style>
+  /* Style the Django Select2 widget */
+.select2-container {
+  display: block;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.select2-container--default .select2-selection--single {
+  background-color: #fff;
+  border: 1px solid #9e9e9e;
+  border-radius: 2px;
+  height: 3rem;
+  line-height: 3rem;
+  padding: 0 1rem;
+}
+
+.select2-container--default .select2-selection--single:focus {
+  outline: none;
+  border-color: #2196f3;
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"] {
+  background-color: #2196f3;
+  color: #fff;
+}
+
+.select2-container--default .select2-results__option:hover {
+  background-color: #eee;
+  color: #000;
+}
+</style> {% endcomment %}
+
+{% endblock search_block %}

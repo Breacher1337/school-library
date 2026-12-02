@@ -1,0 +1,27 @@
+{% extends 'admin/base.html' %}
+
+{% block sidebar %}
+    {{ block.super }}
+    {% if request.path == "/admin/library/book/" %}
+        <div class="module">
+            <h2>Custom Actions</h2>
+            <ul class="module-navigation">
+                <li>
+                    <a href="{% url 'bookscraper:add_book' %}?action=export_books">Export Books</a>
+                </li>
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% comment %} {% block extrastyle %}{{ block.super }}
+<style>
+:root {
+  --primary: #1a237e;
+  --secondary: #1a237e;
+  --link-fg: #ffffff;
+  --link-selected-fg: #8f5bb2;
+
+}
+</style>
+{% endblock %} {% endcomment %}

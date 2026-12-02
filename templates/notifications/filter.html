@@ -1,0 +1,26 @@
+
+{% load static %}
+{% block filter %}
+
+<div class="row">
+
+    <div class="col l3 s3 hide-on-med-and-down">
+        <div class="col s7 push-s2">
+            <span class="grey-text">Notifications</span>
+        </div>
+        <div class="col s9 push-s3">
+        <ul>
+            <li>{% if request.path == "/accounts/profile/" %}<b>{% endif %}<a class="grey-text" href="{% url 'accounts:edit_profile' %}">Profile</a>{% if request.path == "/accounts/profile/" %}</b>{% endif %}</li>
+            <li>{% if request.path == "/accounts/" %}<b>{% endif %}<a class="grey-text" href="{% url 'accounts:edit_user' %}">Account</a>{% if request.path == "/accounts/" %}</b>{% endif %}</li>
+            <li><a class="grey-text" href="#!"></a></li>
+        <ul>
+        </div>
+    </div>
+
+
+
+
+
+
+
+{% endblock filter %}
